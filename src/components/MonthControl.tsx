@@ -54,7 +54,7 @@ export function MonthPanel() {
         ))}
       </Box>
       <Typography sx={{ mt: '12px' }}>{t('The months open once the plan is approved. Each is shown just after payday, the 25th. In February more is left than usual, and in April less, so the bank asks what to move.', 'Месяцы открываются, когда план одобрен. Каждый показан сразу после зарплаты, 25-го числа. В феврале денег остаётся больше обычного, а в апреле меньше, и банк спрашивает, сколько отложить.')}</Typography>
-      <Typography variant="h4" component="h3" id="mode" sx={{ mt: '24px' }}>{t('Colours', 'Цвета')}</Typography>
+      <Typography variant="h4" component="h3" id="mode" sx={{ mt: '24px' }}>{t('Mode', 'Режим')}</Typography>
       <Box role="radiogroup" aria-labelledby="mode" sx={{ mt: '8px', display: 'grid', gridTemplateColumns: 'repeat(2, 1fr)', gap: '8px' }}>
         {MODES.map(({ mode, name, Icon }) => <Pick key={mode} name={name()} icon={<Icon />} on={mode === now} onClick={() => setMode(mode)} />)}
       </Box>
@@ -113,7 +113,7 @@ export function SettingsPill() {
     </MenuItem>
   )
   const language = t('Language', 'Язык')
-  const colours = t('Colours', 'Цвета')
+  const modes = t('Mode', 'Режим')
   return (
     <>
       <ButtonBase ref={setButton} aria-label={t('Prototype settings', 'Настройки прототипа')} aria-haspopup="menu" aria-expanded={open} onClick={() => setOpen(true)} sx={{ ...PILL, width: 32 }}>
@@ -132,8 +132,8 @@ export function SettingsPill() {
       >
         {RUSSIAN && heading('language', language)}
         {RUSSIAN && LANGS.map((l) => option(l.lang, language, l.name, l.lang === lang, () => setLang(l.lang)))}
-        {heading('colours', colours)}
-        {MODES.map(({ mode, name, Icon }) => option(mode, colours, name(), mode === now, () => setMode(mode), <Icon />))}
+        {heading('modes', modes)}
+        {MODES.map(({ mode, name, Icon }) => option(mode, modes, name(), mode === now, () => setMode(mode), <Icon />))}
         <Divider key="line" sx={{ borderColor: 'color-mix(in srgb, currentColor 18%, transparent)' }} />
         <MenuItem key="reset" disabled={!reset} onClick={pick(() => reset?.())} sx={ITEM}>
           <ResetIcon />
