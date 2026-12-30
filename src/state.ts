@@ -31,8 +31,8 @@ export const INITIAL: AppState = { screen: 'home', mode: 'read', plan: START, wa
 /** Starts the prototype again. Null when there is nothing to reset. */
 export const ResetContext = createContext<(() => void) | null>(null)
 
-/** The prototype's month and how to change it. */
-export const MonthContext = createContext<{ month: number; end: number; go: (month: number) => void }>({ month: 0, end: 7, go: () => {} })
+/** The prototype's month and how to change it. Later months open once a plan is approved. */
+export const MonthContext = createContext<{ month: number; end: number; open: boolean; go: (month: number) => void }>({ month: 0, end: 7, open: false, go: () => {} })
 
 const place = (s: AppState) => `${s.screen}/${s.mode}`
 

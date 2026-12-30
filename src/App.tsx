@@ -33,22 +33,21 @@ export default function App() {
     update(INITIAL)
     setRound(round + 1)
   }
-  // A later month needs a plan. Anything half done, such as a change to the plan, is left as it was.
+  // A later month needs an approved plan. Anything half done, such as a change to the plan, is left as it was.
   const go = (month: number) => {
-    if (month === state.month) return
+    if (month === state.month || !state.running) return
     cancel()
-    const running = pass(state.running ?? START, state.running ? state.month : 0, month, state.limit)
+    const running = pass(state.running, state.month, month, state.limit)
     const { steps, total } = work(running)
     // Every month that saved something, and only going forward. Not while the plan needs an answer: that comes first.
     if (month > state.month && !fixes(running, month).short && !clash(running, month, state.limit) && steps[month - 1].total > (steps[month - 2]?.total ?? 0)) celebrate(steps[month - 1].total >= total)
     const change = { month, running, mode: 'read', heard: null, cheered: undefined, approved: undefined } as const
-    if (!state.running) return update({ ...change, draft: null, screen: 'running' })
     update({ ...change, screen: state.screen === 'home' ? 'home' : 'running' })
   }
   // Home and Ask stay mounted as one screen, so the panel can slide between them.
   const view = state.screen === 'ask' ? 'home' : state.screen
   return (
-    <MonthContext value={{ month: state.month, end: endOf(state.running ?? START), go }}>
+    <MonthContext value={{ month: state.month, end: endOf(state.running ?? START), open: !!state.running, go }}>
     <ResetContext value={untouched ? null : reset}>
     <Box className="stage">
       <Box component="main" className="phone">

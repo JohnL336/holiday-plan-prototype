@@ -7,7 +7,7 @@ import MenuItem from '@mui/material/MenuItem'
 import Typography from '@mui/material/Typography'
 import { use, useState, type ReactNode } from 'react'
 import { RUSSIAN, setLang, t, useLang, type Lang } from '../lang'
-import { MONTHS, SAFE, eur, monthName, shortMonth } from '../plan'
+import { MONTHS, monthName, shortMonth } from '../plan'
 import { setMode, useMode, type Mode } from '../mode'
 import { MonthContext, ResetContext } from '../state'
 import { CheckIcon, MoonIcon, ResetIcon, SettingsIcon, SunIcon } from './icons'
@@ -23,12 +23,13 @@ const MODES: { mode: Mode; name: () => string; Icon: typeof SunIcon }[] = [{ mod
 /** A line in the settings menu. */
 const ITEM = { minHeight: 44, px: 'var(--space-16)', gap: 'var(--space-8)', '& svg': { width: 18, height: 18 } } as const
 
-function Pick({ label, name, icon, on, onClick }: { label?: string; name: string; icon?: ReactNode; on: boolean; onClick: () => void }) {
+function Pick({ label, name, icon, on, disabled, onClick }: { label?: string; name: string; icon?: ReactNode; on: boolean; disabled?: boolean; onClick: () => void }) {
   return (
     <ButtonBase
       role="radio"
       aria-checked={on}
       aria-label={label}
+      disabled={disabled}
       onClick={onClick}
       sx={{ height: 44, gap: '8px', '& svg': { width: 18, height: 18 }, borderRadius: 'var(--radius-full)', background: on ? 'var(--color-action-bg)' : 'var(--color-bg-surface)', color: on ? 'var(--color-action-label)' : 'var(--color-text-primary)' }}
     >
@@ -42,17 +43,17 @@ function Pick({ label, name, icon, on, onClick }: { label?: string; name: string
 export function MonthPanel() {
   const lang = useLang()
   const now = useMode()
-  const { month, end, go } = use(MonthContext)
+  const { month, end, open, go } = use(MonthContext)
   const reset = use(ResetContext)
   return (
     <Box sx={{ width: '100%' }}>
       <Typography variant="h4" component="h3" id="month">{t('Month', 'Месяц')}</Typography>
       <Box role="radiogroup" aria-labelledby="month" sx={{ mt: '8px', display: 'grid', gridTemplateColumns: 'repeat(4, 1fr)', gap: '8px' }}>
         {upTo(end).map((name, i) => (
-          <Pick key={name} label={long(i)} name={shortMonth(name)} on={i === month} onClick={() => go(i)} />
+          <Pick key={name} label={long(i)} name={shortMonth(name)} on={i === month} disabled={!open && i !== month} onClick={() => go(i)} />
         ))}
       </Box>
-      <Typography sx={{ mt: '12px' }}>{t(`Each month is shown just after payday, the 25th. A later month starts the ${eur(SAFE)} plan if none is running. In February more is left than usual, and in April less, so the bank asks what to move.`, `Каждый месяц показан сразу после зарплаты, 25-го числа. Если плана ещё нет, более поздний месяц запускает план на ${eur(SAFE)}. В феврале денег остаётся больше обычного, а в апреле меньше, и банк спрашивает, сколько отложить.`)}</Typography>
+      <Typography sx={{ mt: '12px' }}>{t('The months open once the plan is approved. Each is shown just after payday, the 25th. In February more is left than usual, and in April less, so the bank asks what to move.', 'Месяцы открываются, когда план одобрен. Каждый показан сразу после зарплаты, 25-го числа. В феврале денег остаётся больше обычного, а в апреле меньше, и банк спрашивает, сколько отложить.')}</Typography>
       <Typography variant="h4" component="h3" id="mode" sx={{ mt: '24px' }}>{t('Colours', 'Цвета')}</Typography>
       <Box role="radiogroup" aria-labelledby="mode" sx={{ mt: '8px', display: 'grid', gridTemplateColumns: 'repeat(2, 1fr)', gap: '8px' }}>
         {MODES.map(({ mode, name, Icon }) => <Pick key={mode} name={name()} icon={<Icon />} on={mode === now} onClick={() => setMode(mode)} />)}
@@ -70,14 +71,15 @@ export function MonthPanel() {
   )
 }
 
-/** On phones there is no room beside the app, so the month sits in the top bar. A tap goes to the next month, and the last one goes back to December. */
+/** On phones there is no room beside the app, so the month sits in the top bar. A tap goes to the next month, and the last one goes back to December. Off until a plan is approved. */
 export function MonthPill() {
-  const { month, end, go } = use(MonthContext)
+  const { month, end, open, go } = use(MonthContext)
   const months = upTo(end)
   const next = (month + 1) % months.length
   return (
     <ButtonBase
-      aria-label={t(`Prototype month, ${long(month)}. Go to ${long(next)}`, `Месяц прототипа: ${long(month)}. Дальше: ${long(next)}`)}
+      aria-label={!open ? t(`Prototype month, ${long(month)}. Opens once the plan is approved`, `Месяц прототипа: ${long(month)}. Откроется, когда план одобрен`) : t(`Prototype month, ${long(month)}. Go to ${long(next)}`, `Месяц прототипа: ${long(month)}. Дальше: ${long(next)}`)}
+      disabled={!open}
       onClick={() => go(next)}
       // As wide as the widest month, so it stays still under the thumb.
       sx={{ ...PILL, minWidth: 68, px: 'var(--space-12)' }}
