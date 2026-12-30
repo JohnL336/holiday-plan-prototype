@@ -94,6 +94,7 @@ export function Start({ state, update }: ScreenProps) {
       id={screen}
       title={home ? t('Savings goals', 'Мои цели') : t('New goal', 'Новая цель')}
       bigTitle={home}
+      ink={home}
       roomy
       onBack={home ? undefined : () => update({ screen: 'home', heard: null })}
       top={
@@ -147,9 +148,10 @@ export function Start({ state, update }: ScreenProps) {
               {!running && (
                 <Typography sx={{ pt: 'var(--space-8)', pb: 'var(--space-12)', color: 'var(--color-text-secondary)' }}>{t('One sentence is enough, like “€3,000 for a holiday next summer”.', 'Хватит одной фразы, например: «3000\u00a0€ на отпуск следующим летом».')}</Typography>
               )}
+              <AccountCard amount={account(month, running)} paid={monthName(month)} limit={state.limit} onChange={(limit) => update({ ...keep(limit), heard: null })} />
+              <Typography variant="h4" component="h2" sx={{ pt: 'var(--space-16)', pb: 'var(--space-4)' }}>{t('Past goals', 'Прошлые цели')}</Typography>
               {/* A finished goal, so it takes nothing from the money being planned. */}
               <GoalCard Icon={LaptopIcon} title={t('New laptop', 'Новый ноутбук')} saved={900} goal={900} detail={t('Reached in May', 'Собрано в мае')} />
-              <AccountCard amount={account(month, running)} paid={monthName(month)} limit={state.limit} onChange={(limit) => update({ ...keep(limit), heard: null })} />
             </Box>
           </Fold>
         </>

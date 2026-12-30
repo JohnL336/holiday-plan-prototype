@@ -27,6 +27,8 @@ interface Props {
   roomy?: boolean
   /** The panel edits the amount in the lime chip, so it takes that colour. */
   lime?: boolean
+  /** The first screen: a dark ink panel, so the place to start stands out. */
+  ink?: boolean
 }
 
 /** The lower part of the panel on the current screen. `Actions` puts its buttons there. */
@@ -39,7 +41,7 @@ let shown: string | undefined
  * Facts on the page, the assistant on the panel.
  * Only the page scrolls. The panel is outside it, as tall as what the assistant has to say.
  */
-export function Screen({ title, onBack, id, top, panel, bigTitle, roomy, lime }: Props) {
+export function Screen({ title, onBack, id, top, panel, bigTitle, roomy, lime, ink }: Props) {
   const ref = useRef<HTMLDivElement>(null)
   const [footer, setFooter] = useState<HTMLElement | null>(null)
   const panelRef = useRef<HTMLElement>(null)
@@ -66,8 +68,8 @@ export function Screen({ title, onBack, id, top, panel, bigTitle, roomy, lime }:
         </Box>
       </Box>
       <Box component="header" sx={{ height: 'var(--size-header)', display: 'flex', alignItems: 'center', px: 'var(--space-24)' }}>
-        {/* Both sides take the same room, so the title is in the middle. Next to a wide right side, a long title moves left just enough to fit. The page title on home stays at the left, in line with the text below it. */}
-        <Box className={onBack && 'back'} sx={{ flex: `${bigTitle ? 0 : 1} 1 0`, minWidth: onBack ? 48 : 0, transition: `min-width ${SLIDE}, flex-grow ${SLIDE}` }}>
+        {/* Both sides take the same room, so the title is in the middle. Next to a wide right side, a long title moves left just enough to fit. */}
+        <Box className={onBack && 'back'} sx={{ flex: '1 1 0', minWidth: onBack ? 48 : 0, transition: `min-width ${SLIDE}` }}>
           {onBack && <IconButton aria-label={t('Back', 'Назад')} onClick={onBack} sx={{ animation: 'appear 300ms ease-out', width: 40, height: 40, background: 'var(--color-bg-control)', position: 'relative', '&::after': { content: '""', position: 'absolute', inset: '-2px' }, '& svg': { width: 20, height: 20 } }}>
             <BackIcon />
           </IconButton>}
@@ -100,7 +102,7 @@ export function Screen({ title, onBack, id, top, panel, bigTitle, roomy, lime }:
       <Box
         component="footer"
         ref={panelRef}
-        className={lime ? 'on-panel lime' : 'on-panel'}
+        className={lime ? 'on-panel lime' : ink ? 'on-panel ink' : 'on-panel'}
         // The page runs on behind the round corners.
         sx={{ flexShrink: 0, position: 'relative', mt: 'calc(-1 * var(--radius-panel))', maxHeight: `${MOST * 100}%`, display: 'flex', flexDirection: 'column', justifyContent: 'flex-end', overflow: 'clip', borderRadius: 'var(--radius-panel) var(--radius-panel) 0 0', transition: 'background-color 350ms ease-out' }}
       >

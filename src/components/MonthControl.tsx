@@ -6,7 +6,7 @@ import Menu from '@mui/material/Menu'
 import MenuItem from '@mui/material/MenuItem'
 import Typography from '@mui/material/Typography'
 import { use, useState, type ReactNode } from 'react'
-import { setLang, t, useLang, type Lang } from '../lang'
+import { RUSSIAN, setLang, t, useLang, type Lang } from '../lang'
 import { MONTHS, SAFE, eur, monthName, shortMonth } from '../plan'
 import { setMode, useMode, type Mode } from '../mode'
 import { MonthContext, ResetContext } from '../state'
@@ -58,10 +58,10 @@ export function MonthPanel() {
         {MODES.map(({ mode, name, Icon }) => <Pick key={mode} name={name()} icon={<Icon />} on={mode === now} onClick={() => setMode(mode)} />)}
       </Box>
       <Typography sx={{ mt: '12px' }}>{t('Starts with this device’s own light or dark setting.', 'Сначала как в настройках этого устройства.')}</Typography>
-      <Typography variant="h4" component="h3" id="lang" sx={{ mt: '24px' }}>{t('Language', 'Язык')}</Typography>
+      {RUSSIAN && <><Typography variant="h4" component="h3" id="lang" sx={{ mt: '24px' }}>{t('Language', 'Язык')}</Typography>
       <Box role="radiogroup" aria-labelledby="lang" sx={{ mt: '8px', display: 'grid', gridTemplateColumns: 'repeat(2, 1fr)', gap: '8px' }}>
         {LANGS.map((l) => <Pick key={l.lang} name={l.name} on={l.lang === lang} onClick={() => setLang(l.lang)} />)}
-      </Box>
+      </Box></>}
       <ButtonBase disabled={!reset} onClick={() => reset?.()} sx={{ mt: '24px', width: '100%', height: 44, gap: '8px', borderRadius: 'var(--radius-full)', background: 'var(--color-bg-surface)', color: 'var(--color-text-primary)', '& svg': { width: 18, height: 18 } }}>
         <ResetIcon />
         <Typography variant="body2" component="span">{t('Start again', 'Начать заново')}</Typography>
@@ -88,7 +88,7 @@ export function MonthPill() {
   )
 }
 
-/** Everything else about the prototype on phones: language, day or night, and starting again. */
+/** Everything else about the prototype on phones: day or night, and starting again. */
 export function SettingsPill() {
   const lang = useLang()
   const now = useMode()
@@ -128,8 +128,8 @@ export function SettingsPill() {
           list: { 'aria-label': t('Prototype settings', 'Настройки прототипа') },
         }}
       >
-        {heading('language', language)}
-        {LANGS.map((l) => option(l.lang, language, l.name, l.lang === lang, () => setLang(l.lang)))}
+        {RUSSIAN && heading('language', language)}
+        {RUSSIAN && LANGS.map((l) => option(l.lang, language, l.name, l.lang === lang, () => setLang(l.lang)))}
         {heading('colours', colours)}
         {MODES.map(({ mode, name, Icon }) => option(mode, colours, name(), mode === now, () => setMode(mode), <Icon />))}
         <Divider key="line" sx={{ borderColor: 'color-mix(in srgb, currentColor 18%, transparent)' }} />

@@ -2,12 +2,15 @@ import { useSyncExternalStore } from 'react'
 
 export type Lang = 'en' | 'ru'
 
+/** The prototype is in English only. `true` brings back the language switch and the Russian texts. */
+export const RUSSIAN: boolean = false
+
 /** English unless the prototype's switch says otherwise. */
 const KEY = 'lang'
 const listeners = new Set<() => void>()
 const read = (): Lang => {
   try {
-    return localStorage.getItem(KEY) === 'ru' ? 'ru' : 'en'
+    return RUSSIAN && localStorage.getItem(KEY) === 'ru' ? 'ru' : 'en'
   } catch {
     return 'en'
   }

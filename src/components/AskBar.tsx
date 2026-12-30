@@ -9,7 +9,7 @@ import { MicIcon } from './icons'
 const WAVE = [6, 10, 16, 8, 20, 28, 14, 32, 22, 10, 26, 34, 18, 30, 12, 24, 16, 28, 20, 8, 14, 22, 10, 6]
 const SMALL = [8, 16, 11, 20, 13]
 
-const shell = { width: '100%', height: 'var(--size-button)', borderRadius: 'var(--radius-full)', background: 'var(--color-bg-control)', display: 'flex', alignItems: 'center' }
+const shell = { width: '100%', height: 'var(--size-button)', borderRadius: 'var(--radius-full)', background: 'var(--color-bg-control)', color: 'var(--color-text-primary)', display: 'flex', alignItems: 'center' }
 
 function Bars({ heights }: { heights: number[] }) {
   return heights.map((h, i) => (
@@ -21,7 +21,7 @@ function Bars({ heights }: { heights: number[] }) {
         height: h,
         flexShrink: 0,
         borderRadius: 'var(--radius-full)',
-        background: 'var(--color-text-primary)',
+        background: 'currentColor',
         animation: `wave 700ms ${(i % 7) * 90}ms ease-in-out infinite alternate`,
         '@keyframes wave': { from: { transform: 'scaleY(0.5)' } },
       }}
