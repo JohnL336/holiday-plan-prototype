@@ -1,0 +1,63 @@
+html, body, #root { height: 100%; margin: 0; }
+/* The font's 14 pt drawing at every size. */
+body, button, input { font-variation-settings: 'opsz' 14; }
+body { -webkit-font-smoothing: antialiased; }
+
+/* Phones: the app fills the screen, below a camera cut-out if there is one. The page itself never scrolls. */
+.phone { position: relative; height: 100dvh; box-sizing: border-box; padding-top: env(safe-area-inset-top); overflow: hidden; background: var(--color-bg-surface); }
+
+/* The phone's bar with the clock takes the colour of the page behind the app. So that page has the app's colour,
+   and the app is not `position: fixed`, because iPhones read a fixed layer once and keep its colour. */
+@media (max-width: 599px) {
+  html, html body { background: var(--color-bg-surface); overflow: hidden; overscroll-behavior: none; }
+}
+
+/* Only this part scrolls. The buttons and the ask bar are in a footer below it. */
+.scroll { flex: 1 1 0; min-height: 0; overflow-y: auto; overscroll-behavior: none; scrollbar-width: none; }
+
+/* A narrow phone: with 24 px in the cards, the longest button no longer fits. */
+@media (max-width: 379px) { html:root { --pad-card: 16px; } }
+
+/* Phone browsers: their bars take 100 to 200 px, so everything tightens a little.
+   The phone on a computer does the same in a short window (48 px go to its margins).
+   Text keeps its size and touch areas stay at 44 px or more. */
+@media (max-width: 599px) and (max-height: 779px), (min-width: 600px) and (max-height: 827px) {
+  html:root { --bars: 0.77; --pitch-medium: 38px; --pitch-large: 42px; --size-button: 48px; --size-header: 44px; --space-12: 8px; --space-16: 12px; --space-20: 14px; --pad-card: 16px; }
+}
+@media (max-width: 599px) and (max-height: 719px), (min-width: 600px) and (max-height: 767px) {
+  html:root { --bars: 0.5; --pitch-medium: 37px; --pitch-large: 42px; --space-20: 12px; }
+  .adjusting .legend { display: none; }
+  .planned { --gap-facts: 4px; }
+}
+/* An open amount makes the panel taller. */
+.adjusting { --gap-facts: 10px; }
+/* Screens with room to spare. */
+@media (max-width: 599px) and (min-height: 780px), (min-width: 600px) and (min-height: 828px) {
+  .roomy { --gap-divider: 20px; --gap-facts: 24px; --gap-cards: 12px; }
+}
+/* Narrow phones: the amounts above the bars still fit. The old amount would push the sentence to one more line, and the chart down. */
+@media (max-width: 379px) {
+  .was { display: none; }
+  .amount { font-size: 0.71875rem !important; }
+}
+/* Below the last button: the same 24 px as at the sides. A phone's own swipe line (up to 34 px) fits inside that.
+   Only a taller system bar, such as Android's three buttons, needs its full height. */
+.bottom-space { --bar: env(safe-area-inset-bottom, 0px); box-sizing: border-box; height: max(var(--space-24), min(var(--bar), (var(--bar) - 34px) * 999)); }
+
+.frame-only, .notes { display: none !important; }
+
+html:not([data-mode='night']) .night-only, [data-mode='night'] .day-only { display: none; }
+
+/* Tablets and desktops: a 393 × 852 phone. */
+@media (min-width: 600px) {
+  .stage { min-height: 100%; box-sizing: border-box; padding: 24px; display: flex; align-items: center; justify-content: center; gap: 40px; }
+  /* A shorter window makes the phone shorter, so the screen scrolls and not the page. */
+  .phone { position: relative; width: 393px; height: clamp(400px, 100dvh - 48px, 852px); padding-top: 0; flex-shrink: 0; border-radius: var(--radius-screen); }
+  .frame-only { display: flex !important; }
+  /* Room for the drawn swipe line. */
+  .bottom-space { height: 25px; padding-top: 12px; }
+}
+@media (min-width: 820px) {
+  .notes { display: flex !important; flex-direction: column; align-items: flex-start; gap: 16px; width: 240px; }
+  .pills { display: none !important; }
+}

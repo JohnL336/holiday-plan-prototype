@@ -1,0 +1,29 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+    <meta name="theme-color" content="#ffffff" />
+    <script>
+      // Day or night before the first paint, so nothing flashes. src/mode.ts takes over from here.
+      ;(function () {
+        var m = null
+        try { m = localStorage.getItem('mode') } catch (e) {}
+        document.documentElement.dataset.mode = m === 'day' || m === 'night' ? m : matchMedia('(prefers-color-scheme: dark)').matches ? 'night' : 'day'
+        // --color-bg-surface at night
+        if (document.documentElement.dataset.mode === 'night') document.querySelector('meta[name="theme-color"]').content = '#130a21'
+      })()
+    </script>
+    <link rel="manifest" href="/manifest.webmanifest" />
+    <link rel="apple-touch-icon" href="/icon-180.png" />
+    <meta name="mobile-web-app-capable" content="yes" />
+    <meta name="apple-mobile-web-app-capable" content="yes" />
+    <meta name="apple-mobile-web-app-title" content="Holiday plan" />
+    <title>Holiday plan, AI-native banking prototype</title>
+  </head>
+  <body>
+    <div id="root"></div>
+    <script type="module" src="/src/main.tsx"></script>
+  </body>
+</html>

@@ -1,0 +1,198 @@
+:root {
+  --white: #ffffff;
+  --ink-50: #f3f0f7;
+  --ink-100: #ece6f6;
+  --ink-200: #d9cfea;
+  --ink-300: #8f83a3;
+  --violet-500: #7458c2;
+  --violet-700: #4d3394;
+  --lime-300: #bdea52;
+  --lime-100: #ecf8cc;
+  --lime-200: #d3f08a;
+  --lime-600: #6b8526;
+  --lime-700: #4a6b00;
+  --lime-800: #3d5012;
+  --lime-900: #223008;
+  --pink-500: #db248c;
+  --ink-500: #665a78;
+  --ink-700: #3d2a5c;
+  --ink-900: #24123f;
+  /* Night only: a darker ground, and markers a little softer on the eyes. */
+  --ink-950: #130a21;
+  --ink-800: #291745;
+  --ink-600: #47336a;
+  --ink-250: #c3b7d6;
+  --violet-300: #a992e8;
+
+  --space-2: 2px;
+  --space-4: 4px;
+  --space-6: 6px;
+  --space-8: 8px;
+  --space-12: 12px;
+  --space-16: 16px;
+  --space-20: 20px;
+  --space-24: 24px;
+  --space-32: 32px;
+  /* Inside a card, on all four sides. A line of text has about 4 px of air above and below, so a card that starts or ends with text takes that off. */
+  --pad-card: 24px;
+  --pad-text: calc(var(--pad-card) - 4px);
+
+  --radius-bar: 8px;
+  --radius-marker: 8px;
+  --radius-inner: 8px; /* buttons inside a card */
+  --radius-card: 16px;
+  --radius-panel: 28px;
+  --radius-screen: 44px;
+  --radius-full: 999px;
+
+  --size-touch: 44px;
+  --size-stepper: 48px;
+  --size-button: 56px;
+
+  /* These, and some sizes above, get smaller on short phones. See layout.css. */
+  --size-header: 48px;
+  --pitch-medium: 46px;
+  --pitch-large: 46px;
+  --bars: 1;
+  /* White space on the page. Screens with room to spare get more. See layout.css. */
+  --gap-divider: var(--space-12);
+  --gap-facts: var(--space-16);
+  --gap-cards: var(--space-8);
+
+  /* Neighbours in a bar differ by 3:1 or more, and text on a marker by 4.5:1 or more:
+     dark on lime, white on pink and purple. */
+  --color-marker-payday: var(--lime-300);
+  --color-marker-payday-label: var(--ink-950);
+  --color-marker-june: var(--pink-500);
+  --color-marker-june-label: var(--white);
+  --color-marker-goal: var(--violet-500);
+  --color-marker-goal-label: var(--white);
+  --color-track-rest: var(--ink-300);
+  --color-track-goal: var(--ink-200);
+  --color-chart-before: var(--violet-500);
+  /* Around the phone on a computer, and the prototype's menu. */
+  --color-bg-page: #e9eaee;
+  --color-bg-menu: var(--white);
+  color-scheme: light;
+}
+
+/* Day is light all the way down: a white page and a pale lavender panel, with a white microphone field and lavender buttons on it.
+   .on-page is the top of the screen, with the facts. .on-panel is the rounded part below, where the assistant talks. */
+:root,
+.on-page {
+  --color-bg-surface: var(--white);
+  --color-bg-control: var(--ink-50);
+  --color-bg-button: var(--ink-50);
+  /* The quiet banner of a usual month. */
+  --color-bg-banner: var(--ink-100);
+  --color-border-card: var(--ink-100);
+  /* Around a button without a fill. 3:1 or more on the page and on the panel. */
+  --color-border-choice: var(--ink-300);
+  /* Lines between parts of the page: one shade stronger than a card's outline. */
+  --color-divider: var(--ink-200);
+  --color-action-bg: var(--ink-900);
+  --color-action-label: var(--white);
+  --color-text-primary: var(--ink-900);
+  --color-text-secondary: var(--ink-500);
+  --color-text-goal: var(--violet-500);
+  /* Monthly amount: months with more left than the amount, months with less, and the line between them. */
+  --color-chart-over: var(--lime-300);
+  --color-chart-under: var(--violet-700);
+  --color-chart-line: var(--lime-700);
+  --color-border-strong: var(--ink-900);
+  --color-track-over: var(--ink-900);
+}
+
+.on-panel {
+  --color-bg-surface: var(--ink-100);
+  --color-bg-control: var(--white);
+  /* Only the microphone field is white here, so it does not look like one more button. */
+  --color-bg-button: var(--ink-200);
+  --color-border-card: var(--ink-200);
+  --color-border-choice: #857899;
+}
+
+/* Editing the amount in the lime chip. */
+.on-panel.lime {
+  --color-ring: var(--lime-600);
+  --color-bg-surface: var(--lime-100);
+  --color-bg-button: var(--lime-200);
+  --color-border-choice: var(--lime-600);
+  --color-text-secondary: #4f6020;
+  --color-track-rest: var(--lime-600);
+}
+
+/* Night. The top goes almost black and the panel stays purple, one step lighter, so the two parts still read. */
+:root[data-mode='night'] {
+  --color-track-goal: var(--ink-950);
+  --color-bg-page: #26222f;
+  --color-bg-menu: var(--ink-800);
+  color-scheme: dark;
+}
+
+:root[data-mode='night'],
+[data-mode='night'] .on-page {
+  --color-text-goal: var(--violet-300);
+  --color-chart-under: var(--violet-300);
+  --color-chart-line: var(--lime-300);
+  --color-bg-surface: var(--ink-950);
+  --color-bg-control: var(--ink-800);
+  --color-bg-button: var(--ink-800);
+  --color-bg-banner: var(--ink-800);
+  --color-border-card: var(--ink-800);
+  --color-divider: var(--ink-600);
+  --color-action-bg: var(--ink-50);
+  --color-action-label: var(--ink-900);
+  --color-text-primary: var(--ink-50);
+  --color-text-secondary: var(--ink-250);
+  --color-border-strong: var(--ink-50);
+  --color-track-over: var(--ink-50);
+}
+
+[data-mode='night'] .on-panel {
+  --color-bg-surface: var(--ink-800);
+  --color-bg-control: var(--ink-600);
+  --color-bg-button: var(--ink-600);
+  --color-border-card: var(--ink-600);
+  --color-border-choice: var(--ink-300);
+  --color-text-secondary: var(--ink-200);
+  --color-action-bg: var(--ink-50);
+  --color-text-primary: var(--ink-50);
+  --color-border-strong: var(--ink-50);
+  --color-track-over: var(--ink-50);
+}
+
+[data-mode='night'] .on-panel.lime {
+  --color-bg-surface: var(--lime-900);
+  --color-bg-button: var(--lime-800);
+  --color-border-choice: #8fa84a;
+  --color-text-secondary: #d3e3ab;
+  /* No white here: the main button is lime, and the round handle is cut out of the slider in the colour of the panel. */
+  --color-action-bg: var(--lime-300);
+  --color-action-label: var(--ink-950);
+  --color-border-strong: var(--lime-900);
+  --color-track-over: var(--lime-100);
+}
+
+html body { color: var(--color-text-primary); }
+@media (min-width: 600px) {
+  html body { background: var(--color-bg-page); }
+}
+
+.on-page,
+.on-panel {
+  background: var(--color-bg-surface);
+  color: var(--color-text-primary);
+}
+
+@keyframes appear {
+  from { opacity: 0; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+}
