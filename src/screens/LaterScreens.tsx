@@ -40,7 +40,7 @@ export function Approve({ state, update }: ScreenProps) {
     const result = /\b(tight|low|enough|rent|bills|less than|keep)\b|трудн|мало|хват|аренд|счета/i.test(words)
       ? t(`If saving would leave less than ${eur(limit)} in your account, your bank asks you first. You can also skip a month yourself.`, `Если на счёте останется меньше ${eur(limit)}, банк сначала спросит вас. Пропустить месяц можно и по своему желанию.`)
       : a.action === 'pause' || /\b(cancel|end)\b|отмен|прекрат/i.test(words)
-        ? t('Yes, at any time. What you have saved stays yours.', 'Да, в любой момент. Всё накопленное остаётся вашим.')
+        ? t('Once the plan is on, you can skip or change a month. What you have saved stays yours.', 'Когда план начнётся, месяц можно пропустить или изменить. Всё накопленное остаётся вашим.')
         : /\b(when|first|move|moves)\b|когда|перв/i.test(words)
           ? t(`${eur(next?.amount ?? plan.monthly)} moves on 25 ${next?.month}, right after payday.`, `${eur(next?.amount ?? plan.monthly)} уйдут 25 ${next?.month}, сразу после зарплаты.`)
           : a.to !== undefined
@@ -82,7 +82,7 @@ export function Approve({ state, update }: ScreenProps) {
           </Box>
           {/* One line. Where it does not fit, it breaks between the sentences. */}
           <Typography variant="caption" component="p" sx={{ mt: 'var(--space-12)', color: 'var(--color-text-secondary)', '& > span': { display: 'inline-block' } }}>
-            <span>{t('Change or stop at any time.', 'Изменить или остановить можно всегда.')}</span> <span>{t('The money stays yours.', 'Деньги остаются вашими.')}</span>
+            <span>{t('You can change it later.', 'План можно изменить позже.')}</span> <span>{t('The money stays yours.', 'Деньги остаются вашими.')}</span>
           </Typography>
         </>
       }
