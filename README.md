@@ -4,6 +4,8 @@ A prototype of AI-native mobile banking: saving for a holiday, by voice or by ha
 
 **[Open the prototype](https://johnl336.github.io/holiday-plan-prototype/)**
 
+**[Read the summary slides (PDF)](https://johnl336.github.io/holiday-plan-prototype/Summary-slides.pdf)**
+
 The microphone and Face ID are simulated.
 
 ## Run it on your computer
