@@ -51,7 +51,8 @@ export const theme = createTheme({
           background: 'var(--color-action-bg)',
           color: 'var(--color-action-label)',
           '&:hover': { background: 'var(--color-action-bg)', opacity: 0.92 },
-          '&.Mui-disabled': { color: 'var(--color-action-label)' },
+          // Its words still say something, such as "Nothing changed", so they stay readable.
+          '&.Mui-disabled': { opacity: 1, background: 'var(--color-bg-button)', color: 'var(--color-text-secondary)' },
           '&.MuiButton-outlined, &.MuiButton-outlined:hover': {
             border: 0,
             background: 'var(--color-bg-button)',

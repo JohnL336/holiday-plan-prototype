@@ -110,7 +110,7 @@ export function OptionCard({ title, detail, chosen, onClick }: { title: string; 
         p: 'calc(var(--space-16) - 4px) var(--space-16)',
         borderRadius: 'var(--radius-card)',
         // Only an outline, so a choice does not look like a button. An inset shadow takes no space, so the text stays still.
-        boxShadow: `inset 0 0 0 2px var(${chosen ? '--color-border-strong' : '--color-border-card'})`,
+        boxShadow: `inset 0 0 0 2px var(${chosen ? '--color-border-strong' : '--color-border-choice'})`,
       }}
     >
       <Box sx={{ flexGrow: 1, display: 'flex', flexDirection: 'column', gap: 'var(--space-4)' }}>

@@ -1,6 +1,6 @@
 import Button from '@mui/material/Button'
 import Typography from '@mui/material/Typography'
-import { useCallback, useEffect } from 'react'
+import { useCallback, useEffect, useMemo } from 'react'
 import { AdjustSheet } from '../components/AdjustSheet'
 import { AskBar, Wave } from '../components/AskBar'
 import { PlanChart } from '../components/Charts'
@@ -39,7 +39,8 @@ export function PlanSentence({ plan, was, selected, onEdit }: { plan: Plan; was?
  * so the sentence and the chart never jump and nothing is lost between them.
  */
 export function PlanScreen({ state, update }: ScreenProps) {
-  const { plan, mode, was, heard, running, limit, month } = state
+  const { mode, was, heard, running, limit, month } = state
+  const plan = useMemo<Plan>(() => ({ ...state.plan, keep: limit }), [state.plan, limit])
   /** The plan would leave less than she always keeps, so that comes before approving. */
   const off = clash({ ...plan, held: undefined }, month, limit)
   const fixed = fixedMonthly(plan)
@@ -50,13 +51,15 @@ export function PlanScreen({ state, update }: ScreenProps) {
   const change = useCallback(
     (words: string) => {
       const a = understand(words, plan)
-      const result = { words, result: a.text }
+      const next = a.end ? atEnd(plan, a.end) : a.to === undefined ? undefined : { ...plan, monthly: a.to }
+      // What she always keeps comes before any other comment on the amount.
+      const over = next && clash({ ...next, held: undefined }, month, limit)
+      const result = { words, result: over ? `${a.text.split(/(?<=\.) /)[0]} ${t(`It would leave ${eur(over.left)}, under your ${eur(limit)}.`, `Останется ${eur(over.left)}, а нужно ${eur(limit)}.`)}` : a.text }
       const was = mode === 'read' ? { was: plan.monthly, wasEnd: plan.end } : {}
-      if (a.end) return update({ mode: 'voice', ...was, plan: atEnd(plan, a.end), heard: result })
-      if (a.to === undefined) update({ mode: 'read', plan: mode === 'listen' ? { ...plan, monthly: state.was } : plan, heard: result })
-      else update({ mode: 'voice', ...was, plan: { ...plan, monthly: a.to }, heard: result })
+      if (next) update({ mode: 'voice', ...was, plan: next, heard: result })
+      else update({ mode: 'read', plan: mode === 'listen' ? { ...plan, monthly: state.was } : plan, heard: result })
     },
-    [plan, mode, state.was, update],
+    [plan, mode, state.was, month, limit, update],
   )
   const example = fixed ? t('Can I save less every month?', 'Можно откладывать меньше?') : plan.monthly > minMonthly(plan) ? t('A bit less every month', 'Чуть меньше каждый месяц') : t('A bit more every month', 'Чуть больше каждый месяц')
   const listen = () => {

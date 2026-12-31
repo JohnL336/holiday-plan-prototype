@@ -407,7 +407,11 @@ export function skipWays(p: Plan, done: number): Way[] {
 /** The plan with the June bonus added, once it has arrived. A month she skipped stays skipped. Undefined when there is nothing to offer. */
 export function bonusOffer(p: Plan, done: number): Plan | undefined {
   if (done < JUNE || p.june || p.declined) return undefined
-  const plan: Plan = { ...settle(p, done), june: true, goal: GOAL, bonus: undefined, noBonus: p }
+  let plan: Plan = { ...settle(p, done), june: true, goal: GOAL, bonus: undefined, noBonus: p }
+  // It takes only what still leaves what she always keeps.
+  const r = work(plan)
+  const short = (p.keep ?? LIMIT) - leftAfter(r, done, r.steps[done - 1].add)
+  if (short > 0) plan = { ...plan, goal: r.total - short }
   if (work(plan).fromJune > 0) return plan
   // The plan reaches the goal anyway, so the bonus takes over the paydays that are left and the plan ends now.
   const now: Plan = { ...plan, monthly: 0, end: done }

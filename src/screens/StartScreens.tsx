@@ -250,14 +250,14 @@ export function Free({ state, update }: ScreenProps) {
           </Sentence>
           <Facts>
             <Box sx={{ display: 'flex', flexDirection: 'column', gap: 'var(--space-4)' }}>
-              <Typography variant="h4" component="h2">{t('Left over in the last 6 months', 'Остаток за последние 6 месяцев')}</Typography>
+              <Typography variant="h4" component="h2">{t(`Left over in the last 6 months, on top of your ${eur(state.limit)}`, `Остаток за последние 6 месяцев сверх ваших ${eur(state.limit)}`)}</Typography>
               <Legend items={[...(hard.length < 6 ? [{ colour: 'over' as const, label: t(`More than ${eur(full)}`, `Больше ${eur(full)}`) }] : []), { colour: 'under', label: t(`Less than ${eur(full)}`, `Меньше ${eur(full)}`) }]} />
             </Box>
             <LeftOverChart amount={full} />
             <Divider inside />
             <Box>
             <Typography>
-              {hard.length === 6 ? t(`All 6 months had less than ${eur(full)} left.`, `Во всех 6 месяцах осталось меньше ${eur(full)}.`) : t(`${hard.length} of these 6 months had less than ${eur(full)} left.`, `В ${hard.length} из этих 6 месяцев осталось меньше ${eur(full)}.`)} {off ? t(`It would also leave ${eur(off.left)} in your account, under your ${eur(state.limit)}.`, `И на счёте останется ${eur(off.left)}, а нужно ${eur(state.limit)}.`) : unsure ? t('If your June bonus arrives, you can add it then.', 'Если июньская премия придёт, её можно будет добавить.') : t(`You can easily save ${eur(SAFE)} a month: it fits even August, when you had ${eur(LOWEST_LEFT)} left.`, `Откладывать ${eur(SAFE)} легко: хватит даже в августе, когда осталось ${eur(LOWEST_LEFT)}.`)}
+              {hard.length === 6 ? t(`All 6 months had less than ${eur(full)} left.`, `Во всех 6 месяцах осталось меньше ${eur(full)}.`) : t(`${hard.length} of these 6 months had less than ${eur(full)} left.`, `В ${hard.length} из этих 6 месяцев осталось меньше ${eur(full)}.`)} {off ? t(`It would also leave ${eur(off.left)} in your account, under your ${eur(state.limit)}.`, `И на счёте останется ${eur(off.left)}, а нужно ${eur(state.limit)}.`) : unsure ? t('If your June bonus arrives, you can add it then.', 'Если июньская премия придёт, её можно будет добавить.') : t(`You can easily save ${eur(SAFE)} a month and still keep your ${eur(state.limit)}. Even August had ${eur(LOWEST_LEFT)} left on top of it.`, `Откладывать ${eur(SAFE)} легко, и ваши ${eur(state.limit)} останутся. Даже в августе сверх них осталось ${eur(LOWEST_LEFT)}.`)}
             </Typography>
             {/* Optional: the question and its answers are one block, and the main button skips it. "Not sure" folds it away. */}
             <Fold open={!unsure}>

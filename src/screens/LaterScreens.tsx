@@ -52,7 +52,6 @@ export function Approve({ state, update }: ScreenProps) {
   useEffect(() => {
     if (!checking) return
     const t = setTimeout(() => {
-      if (!running) celebrate()
       update({ screen: 'running', running: { ...plan, keep: limit }, draft: null, heard: null, approved: !running })
     }, 1100)
     return () => clearTimeout(t)
@@ -159,7 +158,7 @@ export function Running({ state, update }: ScreenProps) {
   const add = () => {
     if (!offer) return
     const o = work(offer)
-    const reached = savedAfter(o, month) >= o.total
+    const reached = savedAfter(o, month) >= Math.max(o.total, GOAL)
     if (reached) celebrate(true)
     update({ running: offer, heard: null, ...(reached && { cheered: undefined }) })
   }
@@ -260,7 +259,7 @@ export function Running({ state, update }: ScreenProps) {
       top={
         <>
           {approved && <Approved onClose={() => update({ approved: undefined })} />}
-          {cheer && <Reward key={month} result={r} done={month} goal={goal} onClose={() => update({ cheered: month })} />}
+          {cheer && <Reward key={month} result={r} done={month} goal={Math.max(goal, GOAL)} onClose={() => update({ cheered: month })} />}
           {/* One headline: what she has. What comes next is a plain line under it. */}
           <Box className="facts" sx={{ display: 'flex', flexDirection: 'column', gap: 'var(--gap-facts)', ...((cheer || approved) && { mt: 'var(--space-20)' }) }}>
             <Box>
@@ -424,7 +423,7 @@ function wayWords(c: Change, amount: number, { by, plan }: Way): { title: string
   }
 }
 
-const choice = (on: boolean) => ({ minWidth: 0, minHeight: 64, fontFamily: 'inherit', borderRadius: 'var(--radius-card)', fontSize: '1rem', fontWeight: 600, whiteSpace: 'nowrap', boxShadow: `inset 0 0 0 2px var(${on ? '--color-border-strong' : '--color-border-card'})` }) as const
+const choice = (on: boolean) => ({ minWidth: 0, minHeight: 64, fontFamily: 'inherit', borderRadius: 'var(--radius-card)', fontSize: '1rem', fontWeight: 600, whiteSpace: 'nowrap', boxShadow: `inset 0 0 0 2px var(${on ? '--color-border-strong' : '--color-border-choice'})` }) as const
 
 /**
  * One payday moves another amount, or nothing. Everything after it is worked out again, so the goal stays.

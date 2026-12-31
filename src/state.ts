@@ -1,5 +1,5 @@
 import { createContext, useCallback, useEffect, useState } from 'react'
-import { LIMIT, START, keepNow, type Plan } from './plan'
+import { LIMIT, START, clash, keepNow, type Plan } from './plan'
 
 export type ScreenName = 'home' | 'ask' | 'free' | 'plan' | 'approve' | 'running' | 'fix' | 'pause'
 
@@ -45,6 +45,8 @@ export function useAppState() {
     const onPop = (e: PopStateEvent) => {
       const old = { ...INITIAL, ...(e.state?.app as AppState | undefined) }
       const next = { ...old, limit, running: old.running && old.limit !== limit ? keepNow(old.running, old.month, limit) : old.running }
+      // A plan that no longer fits what she always keeps cannot be approved. That is settled on the plan first.
+      if (next.screen === 'approve' && clash({ ...next.plan, held: undefined }, next.month, limit)) Object.assign(next, { screen: 'plan', mode: 'read', heard: null })
       window.history.replaceState({ app: next }, '')
       setState(next)
     }
